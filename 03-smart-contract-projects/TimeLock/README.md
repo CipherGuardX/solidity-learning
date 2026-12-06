@@ -39,7 +39,7 @@ A smart contract that delays the execution of queued operations, giving users ti
 
 ## Status
 
-Completed – Educational project.
+Completed educational project. Not audited or intended for production use.
 
 ## Author:  CipherGuardX
 
