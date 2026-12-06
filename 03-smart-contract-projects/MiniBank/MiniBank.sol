@@ -1,4 +1,5 @@
 
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
@@ -29,6 +30,9 @@ contract MiniBank {
 
         // Credits the ETH received to the sender's balance.
         balances[msg.sender] += msg.value;
+        
+        //Emits an event to record the deposit
+        emit Deposit(msg.sender, msg.value);
     }
 
     // Returns the total ETH currently held by the contract.
