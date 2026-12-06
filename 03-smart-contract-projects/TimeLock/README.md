@@ -41,6 +41,6 @@ A smart contract that delays the execution of queued operations, giving users ti
 
 Completed – Educational project.
 
-## Author: ## CipherGuardX
+## Author:  CipherGuardX
 
 
