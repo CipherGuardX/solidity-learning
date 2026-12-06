@@ -1,14 +1,15 @@
 # MultiSigWallet
 
-A multi-signature wallet smart contract built with Solidity. It requires multiple owner confirmations before executing transactions.
+A multi-signature Ethereum wallet built with Solidity. It requires approval from multiple authorized owners before executing transactions.
 
 ## **Features**
 
-- **Multiple Owners:** Supports multiple wallet owners.
-- **Submit Transactions:** Owners can propose transactions.
-- **Confirm Transactions:** Owners approve proposed transactions.
-- **Execute Transactions:** Transactions execute after reaching the required confirmation threshold.
-- **Confirmation Tracking:** Tracks which owners have confirmed each transaction.
+- **Multiple Owners**: Supports multiple authorized wallet owners.
+- **Submit Transactions**: Owners can propose ETH transfers.
+- **Confirm Transactions**: Owners approve proposed transactions.
+- **Confirmation Threshold**: Requires a predefined number of confirmations.
+- **Execute Transactions**: Executes approved transactions.
+- **Confirmation Tracking**: Prevents an owner from confirming the same transaction twice.
 
 ## **How It Works**
 
@@ -18,10 +19,12 @@ A multi-signature wallet smart contract built with Solidity. It requires multipl
 
 ## **Security**
 
+- Validates owner addresses during deployment.
+- Prevents duplicate owners.
 - Restricts wallet operations to authorized owners.
-- Prevents owners from confirming the same transaction more than once.
-- Requires the confirmation threshold before execution.
-- Checks whether external calls succeed.
+- Prevents duplicate confirmations.
+- Checks the confirmation threshold before execution.
+- Marks transactions as executed before making external calls
 
 ## **Learning Outcomes**
 
@@ -31,9 +34,10 @@ A multi-signature wallet smart contract built with Solidity. It requires multipl
 - Multi-signature authorization
 - Low-level calls and ETH transfers
 - Transaction execution and confirmation logic
+- Checks-Effects-Interactions pattern
 
 ## **Status**
 
 Completed educational project. Not audited or intended for production use.
 
-**Author:** CipherGuardX
+**Author:** **CipherGuardX**
