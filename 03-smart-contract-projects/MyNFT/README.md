@@ -1,47 +1,42 @@
 # MyNFT
 
-A custom educational implementation of the ERC-721 non-fungible token standard, built while studying how NFT ownership, approvals, transfers, safe transfers, and metadata work internally.
+I built this contract to get a better understanding of what happens behind an NFT. Instead of relying on an existing ERC-721 implementation, I wrote the main pieces myself so I could work through ownership, approvals, transfers, and safe transfers in Solidity.
 
-## Features
+The contract follows the core ERC-721 interface and uses OpenZeppelin's `Strings` library to build token metadata URLs.
 
-- ERC-165 and ERC-721 interface detection.
-- NFT ownership and balance tracking.
-- Individual token approvals.
-- Operator approvals.
-- Authorized NFT transfers.
-- Safe transfers with `IERC721Receiver` checks.
-- Minter-restricted NFT creation.
-- Token metadata URI generation using OpenZeppelin's `Strings` utility.
+## What the contract can do
 
-## Key Concepts
+- Keep track of who owns each NFT and how many NFTs an address holds.
+- Let an owner approve another address to transfer a specific token.
+- Let an owner approve an operator to manage all of their NFTs.
+- Transfer NFTs between addresses.
+- Safely transfer or mint an NFT to a contract by checking its `onERC721Received` response.
+- Restrict minting to the address that deployed the contract.
+- Build a metadata URL from a token ID.
 
-- ERC-721 interfaces and events.
-- Mappings for ownership, balances, and approvals.
-- Function modifiers and access control.
-- Internal transfer and minting functions.
-- Low-level contract interaction through receiver callbacks.
-- Safe NFT transfers and minting.
-- Token IDs and metadata URIs.
+## Trying it in Remix
 
-## Deployment and Testing
+Compile with Solidity `0.8.20` or a compatible newer version. The contract imports OpenZeppelin's `Strings.sol`, so make sure that dependency is available in Remix.
 
-1. Compile with Solidity `0.8.20` or a compatible newer compiler.
-2. Deploy `MyNFT`. The deployer becomes the minter.
-3. Mint an NFT by calling `mint(to, tokenId)`.
-4. Check `ownerOf(tokenId)` and `balanceOf(owner)`.
-5. Test individual and operator approvals.
-6. Test authorized and unauthorized transfers.
-7. Test safe transfers to a wallet, a receiver contract, and a contract that does not implement `IERC721Receiver`.
-8. Test `supportsInterface()` for ERC-165 and ERC-721.
+1. Deploy `MyNFT`. The account that deploys it becomes the minter.
+2. Mint token ID `1` to an address you control.
+3. Call `ownerOf(1)` and `balanceOf(address)` to check ownership and balances.
+4. Try `approve` and `setApprovalForAll` from different accounts.
+5. Transfer the NFT as its owner, approved address, and approved operator.
+6. Try a safe transfer to a contract that implements `IERC721Receiver`, then to one that does not.
+7. Check `supportsInterface()` for the ERC-165 and ERC-721 interface IDs.
+8. Call `tokenURI(1)` to see the metadata URL generated for the token.
 
 ## Metadata
 
-The `tokenURI` function returns a URL in this format:
+For now, `tokenURI` uses a hardcoded example base URL:
 
 `https://example.com/metadata/{tokenId}.json`
 
-The example URL is hardcoded and should be replaced with a real metadata location for an actual NFT collection.
+That means token ID `1` produces `https://example.com/metadata/1.json`. The URL is only a placeholder; a real collection would need its own metadata hosted at a working location.
 
-## Status
+## What I took away
 
-Completed educational project. Not audited or intended for production use.
+Building this helped me connect the ERC-721 standard to the Solidity code behind it: mappings store ownership and approvals, events announce changes, and the receiver callback helps prevent NFTs from being sent to contracts that cannot handle them.
+
+This is a learning project, not an audited or production-ready NFT contract. For real deployments, I would use a well-tested implementation such as OpenZeppelin Contracts.
