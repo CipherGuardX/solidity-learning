@@ -30,10 +30,6 @@ This is a simplified model. It does not include trading fees or price impact.
 - `getShares()` — returns a user's liquidity shares.
 - `getReserves()` — returns the pool's recorded reserves.
 
-## Important limitations
-
-This is an educational implementation, not a production-ready AMM. It does not include reentrancy protection, fee handling, slippage controls, or protections for unusual ERC20 token behaviours. Constant-sum pricing can also leave the pool without one of its tokens when demand is one-sided.
-
 ## Project status
 
 Completed educational project. Not audited or intended for production use.
