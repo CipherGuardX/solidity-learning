@@ -34,14 +34,6 @@ A custom educational implementation of the ERC-721 non-fungible token standard, 
 7. Test safe transfers to a wallet, a receiver contract, and a contract that does not implement `IERC721Receiver`.
 8. Test `supportsInterface()` for ERC-165 and ERC-721.
 
-## Metadata
-
-The `tokenURI` function returns a URL in this format:
-
-`https://example.com/metadata/{tokenId}.json`
-
-The example URL is hardcoded and should be replaced with a real metadata location for an actual NFT collection.
-
 ## Status
 
 Completed educational project. Not audited or intended for production use.
