@@ -1,8 +1,6 @@
 # Constant Sum AMM
 
-I built this project to understand how a simple automated market maker manages two ERC20 tokens, handles swaps, and accounts for liquidity providers.
-
-The contract uses a **constant-sum model**: one token is exchanged for the other at a fixed 1:1 rate.
+This project is a simple implementation of a Constant Sum Automated Market Maker (AMM). I built it to get a better understanding of how token swaps and liquidity pools work, including how users add and remove liquidity. It uses a fixed 1:1 exchange rate between the two ERC20 tokens.
 
 ## What I learned
 
