@@ -39,6 +39,36 @@ I explored Solidity's four function and state-variable visibility specifiers: `p
 
 File: `05-VisibilityAndMutability.sol`
 
+### 6. Arrays and Mappings
+
+I practiced fixed-size and dynamic arrays, array operations, mappings, and nested mappings.
+
+File: `06-ArraysAndMappings.sol`
+
+### 7. Structs and Enums
+
+I explored custom data structures using structs and enums, including creating and updating structured records.
+
+File: `07-StructsAndEnums.sol`
+
+### 8. Data Locations
+
+I explored `storage`, `memory`, and `calldata`, and how they affect data access, copying, and modification.
+
+File: `08-DataLocations.sol`
+
+### 9. Events and Errors
+
+I practiced emitting events, using `require`, defining custom errors, and reverting transactions.
+
+File: `09-EventsAndErrors.sol`
+
+### 10. Inheritance
+
+I explored contract inheritance, `virtual`, `override`, and `super`.
+
+File: `10-Inheritance.sol`
+
 ## Development Environment
 
 - Solidity 0.8.x
