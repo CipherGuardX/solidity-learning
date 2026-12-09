@@ -45,5 +45,3 @@ The example URL is hardcoded and should be replaced with a real metadata locatio
 ## Status
 
 Completed educational project. Not audited or intended for production use.
-
-This is a learning implementation and is not a complete substitute for a battle-tested ERC-721 implementation such as OpenZeppelin Contracts.
