@@ -33,6 +33,12 @@ I explored how functions accept parameters, return values, and interact with con
 
 File: `04-Functions.sol`
 
+### 5. Visibility and Mutability
+
+I explored Solidity's four function and state-variable visibility specifiers: `public`, `private`, `internal`, and `external`. I also practiced the `view`, `pure`, and `payable` function mutability specifiers.
+
+File: `05-VisibilityAndMutability.sol`
+
 ## Development Environment
 
 - Solidity 0.8.x
