@@ -3,6 +3,7 @@ pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/utils/Strings.sol";
 
+// ERC165 interface detection.
 interface IERC165 {
     function supportsInterface(bytes4 interfaceId)
         external
@@ -10,6 +11,7 @@ interface IERC165 {
         returns (bool);
 }
 
+// Core ERC721 functions and events.
 interface IERC721 is IERC165 {
     event Transfer(
         address indexed from,
@@ -71,6 +73,7 @@ interface IERC721 is IERC165 {
     ) external;
 }
 
+// Contracts receiving safe NFT transfers must implement this interface.
 interface IERC721Receiver {
     function onERC721Received(
         address operator,
@@ -85,6 +88,7 @@ contract MyNFT is IERC721 {
 
     address public immutable minter;
 
+    // NFT ownership and approval records.
     mapping(uint256 => address) private _owners;
     mapping(address => uint256) private _balances;
     mapping(uint256 => address) private _tokenApprovals;
@@ -100,6 +104,7 @@ contract MyNFT is IERC721 {
         _;
     }
 
+    // Reports the interfaces supported by this contract.
     function supportsInterface(bytes4 interfaceId)
         public
         pure
@@ -111,6 +116,7 @@ contract MyNFT is IERC721 {
             interfaceId == type(IERC721).interfaceId;
     }
 
+    // Returns the number of NFTs owned by an address.
     function balanceOf(address owner)
         public
         view
@@ -121,6 +127,7 @@ contract MyNFT is IERC721 {
         return _balances[owner];
     }
 
+    // Returns the owner of an existing token ID.
     function ownerOf(uint256 tokenId)
         public
         view
@@ -132,6 +139,7 @@ contract MyNFT is IERC721 {
         return owner;
     }
 
+    // Grants one address permission to transfer a specific NFT.
     function approve(address to, uint256 tokenId)
         external
         override
@@ -150,6 +158,7 @@ contract MyNFT is IERC721 {
         emit Approval(owner, to, tokenId);
     }
 
+    // Returns the address approved for a specific NFT.
     function getApproved(uint256 tokenId)
         public
         view
@@ -160,6 +169,7 @@ contract MyNFT is IERC721 {
         return _tokenApprovals[tokenId];
     }
 
+    // Grants or revokes operator permission for all caller-owned NFTs.
     function setApprovalForAll(address operator, bool approved)
         external
         override
@@ -171,6 +181,7 @@ contract MyNFT is IERC721 {
         emit ApprovalForAll(msg.sender, operator, approved);
     }
 
+    // Checks whether an operator can manage all NFTs of an owner.
     function isApprovedForAll(address owner, address operator)
         public
         view
@@ -180,6 +191,7 @@ contract MyNFT is IERC721 {
         return _operatorApprovals[owner][operator];
     }
 
+    // Checks ownership, token approval, or operator approval.
     function _isApprovedOrOwner(address spender, uint256 tokenId)
         internal
         view
@@ -194,6 +206,7 @@ contract MyNFT is IERC721 {
         );
     }
 
+    // Transfers an NFT without checking whether a contract recipient can receive it.
     function transferFrom(
         address from,
         address to,
@@ -207,6 +220,7 @@ contract MyNFT is IERC721 {
         _transfer(from, to, tokenId);
     }
 
+    // Safe transfer overload with no additional data.
     function safeTransferFrom(
         address from,
         address to,
@@ -215,6 +229,7 @@ contract MyNFT is IERC721 {
         safeTransferFrom(from, to, tokenId, "");
     }
 
+    // Safe transfer overload that forwards optional data to the receiver.
     function safeTransferFrom(
         address from,
         address to,
@@ -229,6 +244,7 @@ contract MyNFT is IERC721 {
         _safeTransfer(from, to, tokenId, data);
     }
 
+    // Updates ownership, then verifies contract recipients.
     function _safeTransfer(
         address from,
         address to,
@@ -243,6 +259,7 @@ contract MyNFT is IERC721 {
         );
     }
 
+    // Updates balances and ownership, and clears the previous token approval.
     function _transfer(
         address from,
         address to,
@@ -262,6 +279,7 @@ contract MyNFT is IERC721 {
         emit Transfer(from, to, tokenId);
     }
 
+    // Calls the receiver hook when the recipient is a contract.
     function _checkOnERC721Received(
         address from,
         address to,
@@ -284,6 +302,7 @@ contract MyNFT is IERC721 {
         }
     }
 
+    // Only the original deployer can mint new NFTs.
     function mint(address to, uint256 tokenId)
         external
         onlyMinter
@@ -291,6 +310,7 @@ contract MyNFT is IERC721 {
         _safeMint(to, tokenId, "");
     }
 
+    // Mints an NFT and checks contract recipients.
     function _safeMint(
         address to,
         uint256 tokenId,
@@ -304,6 +324,7 @@ contract MyNFT is IERC721 {
         );
     }
 
+    // Creates a token and records its initial ownership.
     function _mint(address to, uint256 tokenId) internal {
         require(to != address(0), "Mint to zero address");
         require(_owners[tokenId] == address(0), "Already minted");
@@ -314,6 +335,7 @@ contract MyNFT is IERC721 {
         emit Transfer(address(0), to, tokenId);
     }
 
+    // Builds the metadata URL for an existing token ID.
     function tokenURI(uint256 tokenId)
         public
         view
